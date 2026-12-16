@@ -1,0 +1,965 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     40361,        955]
+NotebookOptionsPosition[     37270,        902]
+NotebookOutlinePosition[     37741,        919]
+CellTagsIndexPosition[     37698,        916]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["Semin\[AAcute]rio de Estado S\[OAcute]lido - Supercondutividade", \
+"Title",
+ CellChangeTimes->{{4.000972328598343*^9, 
+  4.0009723745203114`*^9}},ExpressionUUID->"009dc3dc-5e34-bd46-90f9-\
+75e55a6f734c"],
+
+Cell["\<\
+Esse notebook ser\[AAcute] disponibilizado para a turma ao final da apresenta\
+\[CCedilla]\[ATilde]o, para que seja poss\[IAcute]vel que a turma toda tenha \
+uma forma de visualiza\[CCedilla]\[ATilde]o das propriedades interessantes \
+relacionadas \[AGrave] supercondutividade segundo o modelo BCS. \
+\>", "Text",
+ CellChangeTimes->{{4.000972345996559*^9, 4.000972346777216*^9}, {
+  4.000972383394268*^9, 4.000972408977476*^9}, {4.000972458921015*^9, 
+  4.000972533775984*^9}},ExpressionUUID->"244afbea-9dd9-7a42-8960-\
+70a054a2bcfb"],
+
+Cell[CellGroupData[{
+
+Cell["Par\[AHat]metro de Ordem como Gap de energia", "Section",
+ CellChangeTimes->{{4.000972627666645*^9, 
+  4.0009726414249496`*^9}},ExpressionUUID->"13d62205-68d2-a840-bf8b-\
+1a675164f0f6"],
+
+Cell[TextData[{
+ "\tNesta sess\[ATilde]o, mostraremos como o par\[AHat]metro de ordem \
+\[CapitalDelta] representa um gap na energia dos pares de Cooper. Ao \
+realizarmos a diagonaliza\[CCedilla]\[ATilde]o do hamiltoniano BCS, for\
+\[CCedilla]amos que os pares de Cooper sejam tratados como b\[OAcute]sons e \
+teremos que a energia ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["\[Lambda]", "k"], TraditionalForm]],ExpressionUUID->
+  "fb5a3251-406b-634f-9612-7442ba3f7416"],
+ " dos pares ter\[AAcute] um gap dado por \[CapitalDelta] com rela\[CCedilla]\
+\[ATilde]o \[AGrave] energia ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["\[Xi]", "k"], TraditionalForm]],ExpressionUUID->
+  "1d99d7be-e424-b247-af03-c211e8761a51"],
+ " dos el\[EAcute]trons que participam do par.\n\tPor simplicidade, \
+escolhemos utilizar unidades naturais ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SubscriptBox["k", "B"], "=", 
+    RowBox[{"c", "=", 
+     RowBox[{"\[HBar]", "=", "1"}]}]}], TraditionalForm]],ExpressionUUID->
+  "18bace8a-ba10-8b40-9a50-8f74a310f406"],
+ ", dessa forma, a massa do el\[EAcute]tron \[EAcute] dada em ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"keV", "/", 
+    SuperscriptBox["c", "2"]}], TraditionalForm]],ExpressionUUID->
+  "ce9f9810-1b40-1b43-8d3c-3a0043077d08"],
+ ", mas o leitor \[EAcute] convidado a modificar livremente as express\
+\[OTilde]es para as unidades que se sentir mais confort\[AAcute]vel.\n\t\
+Primeiro de tudo vamos escrever as rela\[CCedilla]\[OTilde]es de dispers\
+\[ATilde]o para ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["\[Lambda]", "k"], TraditionalForm]],ExpressionUUID->
+  "926c19a6-e274-1546-91ea-7b35043e529d"],
+ " em termos de momentos bidimensionais, al\[EAcute]m de tamb\[EAcute]m \
+definir a massa do el\[EAcute]tron:"
+}], "Text",
+ CellChangeTimes->{{4.0009726592278423`*^9, 4.0009730831398525`*^9}, {
+  4.000973125231373*^9, 4.000973175244875*^9}, {4.0009732248104763`*^9, 
+  4.0009732442396584`*^9}, {4.0009736028126793`*^9, 
+  4.000973685416836*^9}},ExpressionUUID->"7d5dac51-efda-fc48-836d-\
+d50341bef550"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"m", " ", "=", " ", "500"}], " ", 
+  RowBox[{"(*", 
+   RowBox[{"keV", "/", 
+    RowBox[{"c", "^", "2"}]}], "*)"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"lambdamais", "[", 
+   RowBox[{"k1_", ",", "k2_", ",", "delta_", ",", "mu_"}], "]"}], ":=", " ", 
+  RowBox[{"Sqrt", "[", 
+   RowBox[{
+    RowBox[{"delta", "^", "2"}], " ", "+", " ", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"1", "/", 
+          RowBox[{"(", 
+           RowBox[{"2", "m"}], ")"}]}], "*", 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"k1", "^", "2"}], "+", 
+           RowBox[{"k2", "^", "2"}]}], ")"}]}], ")"}], "-", "mu"}], ")"}], "^",
+      "2"}]}], "]"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"lambdamenos", "[", 
+   RowBox[{"k1_", ",", "k2_", ",", "delta_", ",", "mu_"}], "]"}], ":=", " ", 
+  RowBox[{"-", 
+   RowBox[{"Sqrt", "[", 
+    RowBox[{
+     RowBox[{"delta", "^", "2"}], " ", "+", " ", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"1", "/", 
+           RowBox[{"(", 
+            RowBox[{"2", "m"}], ")"}]}], "*", 
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{"k1", "^", "2"}], "+", 
+            RowBox[{"k2", "^", "2"}]}], ")"}]}], ")"}], "-", "mu"}], ")"}], "^",
+       "2"}]}], "]"}]}]}]}], "Input",
+ CellChangeTimes->CompressedData["
+1:eJxTTMoPSmViYGAQA2IQ/eASazfjmbeOV2zc+0G0gPL6yWD+xA8rQfSfFI8N
+INqCSWQLiGZY5L0LRJ+pab0Eoi+0TL4OojNsXG6A6dblD0B0Sm3ZMxD9pm/t
+Yw0gvWRl12sQncBy8yuI/nNU5DuItmBcw6AJpGcodTCD6CnsH7hA9AunTDEQ
+fWfPmQ3zgPQe0dRNIPrIttN3QLSA8Ml7IFpi1+HHIPrGjukvQfSHkvJStfNv
+HSewW7eC6Be6ZzpB9J9i2dlg8Vcbn4NoE8mWXyB6y+FMBnUgfWC5NzeIFun+
+mmoPpC2W2maA6AUVlR0g2sXhwRQwzX93BYgOaf6+HkRPYFi5DUQHzPY9CKJX
+rDk1wwFId0RbzAbRAEsOv5I=
+  "],
+ CellLabel->"In[1]:=",ExpressionUUID->"f6dca860-ab07-0c47-be21-4f7b818ac491"],
+
+Cell[BoxData["500"], "Output",
+ CellChangeTimes->{4.00097506351202*^9, 4.0009760528244476`*^9, 
+  4.0010809926387405`*^9},
+ CellLabel->"Out[1]=",ExpressionUUID->"3bc5c302-92b6-4e40-aaa2-1b468b36e007"]
+}, Open  ]],
+
+Cell[TextData[{
+ "\tAgora vamos preparar as fun\[CCedilla]\[OTilde]es que criam os \
+gr\[AAcute]ficos que estamos interessados. No caso, vamos criar um \
+gr\[AAcute]fico em 3D para a rela\[CCedilla]\[ATilde]o de dispers\[ATilde]o \
+dos momentos bidimensionais e vamos adicionar uma curva que segue a rela\
+\[CCedilla]\[ATilde]o com ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SubscriptBox["k", "y"], "=", "0"}], TraditionalForm]],ExpressionUUID->
+  "f0379bbe-ce68-2b43-86c4-527188342710"],
+ " e ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["k", "x"], TraditionalForm]],ExpressionUUID->
+  "1b32deda-76b5-4c4f-a859-62cd615792c4"],
+ " variando livremente. Vamos colocar essa linha para facilitar a visualiza\
+\[CCedilla]\[ATilde]o do gr\[AAcute]fico para um momento unidimensional!"
+}], "Text",
+ CellChangeTimes->{{4.000973708493252*^9, 4.000973738756529*^9}, {
+   4.000973784686146*^9, 4.0009738953881683`*^9}, {4.0009739347167053`*^9, 
+   4.0009739963792667`*^9}, 
+   4.0009747646697655`*^9},ExpressionUUID->"d0219fab-56ea-1045-82e1-\
+54040c311e13"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{
+   "Essa", " ", "express\[ATilde]o", " ", "cria", " ", "o", " ", 
+    "gr\[AAcute]fico", " ", "3", "D", " ", "para", " ", "a", " ", 
+    "relac\[ATilde]o", " ", "de", " ", "dispers\[ATilde]o", " ", "com", " ", 
+    "momento", " ", "2", "D"}], "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"Dispers\[ATilde]o2D", "[", 
+     RowBox[{"delta_", ",", "mu_"}], "]"}], ":=", 
+    RowBox[{"Plot3D", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"lambdamais", "[", 
+         RowBox[{"x", ",", "y", ",", "delta", ",", "mu"}], "]"}], ",", " ", 
+        RowBox[{"lambdamenos", "[", 
+         RowBox[{"x", ",", "y", ",", "delta", ",", "mu"}], "]"}]}], "}"}], ",",
+       " ", 
+      RowBox[{"{", 
+       RowBox[{"x", ",", 
+        RowBox[{"-", "1000"}], ",", "1000"}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"y", ",", 
+        RowBox[{"-", "1000"}], ",", "1000"}], "}"}], ",", " ", 
+      RowBox[{
+      "PlotLabel", 
+       "->", "\"\<Dispers\[ATilde]o de de \!\(\*SubscriptBox[\(\[Lambda]\), \
+\(k\)]\) para momentos bidimensionais\>\""}], ",", " ", 
+      RowBox[{"AxesLabel", "->", 
+       RowBox[{"{", 
+        RowBox[{"\"\<\!\(\*SubscriptBox[\(k\), \(x\)]\)(keV)\>\"", 
+         ",", "\"\<\!\(\*SubscriptBox[\(k\), \(y\)]\)(keV)\>\"", 
+         ",", "\"\<\!\(\*SubscriptBox[\(\[Lambda]\), \(k\)]\)(keV)\>\""}], 
+        "}"}]}]}], "]"}]}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+    "Essa", " ", "express\[ATilde]o", " ", "cria", " ", "a", " ", "linha", " ",
+      "de", " ", "corte", " ", "mencionada"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"LinhaDeCorte", "[", 
+     RowBox[{"delta_", ",", "mu_"}], "]"}], ":=", 
+    RowBox[{"ParametricPlot3D", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"x", ",", "0", ",", 
+          RowBox[{"lambdamais", "[", 
+           RowBox[{"x", ",", "0", ",", "delta", ",", "mu"}], "]"}]}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"x", ",", "0", ",", 
+          RowBox[{"lambdamenos", "[", 
+           RowBox[{"x", ",", "0", ",", "delta", ",", "mu"}], "]"}]}], "}"}]}],
+        "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"x", ",", 
+        RowBox[{"-", "1000"}], ",", "1000"}], "}"}]}], "]"}]}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+    "Essa", " ", "express\[ATilde]o", " ", "apenas", " ", "junta", " ", "a", " ",
+      "rela\[CCedilla]\[ATilde]o", " ", "de", " ", "dispers\[ATilde]o", " ", 
+     "dos", " ", "momentos", " ", "2", "D", " ", "com", " ", "a", " ", 
+     "Linha", " ", "de", " ", "Corte", " ", "mencionada"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Gr\[AAcute]fico3D", "[", 
+     RowBox[{"delta_", ",", "mu_"}], "]"}], ":=", 
+    RowBox[{"Show", "[", 
+     RowBox[{
+      RowBox[{"Dispers\[ATilde]o2D", "[", 
+       RowBox[{"delta", ",", "mu"}], "]"}], ",", 
+      RowBox[{"LinhaDeCorte", "[", 
+       RowBox[{"delta", ",", "mu"}], "]"}]}], "]"}]}], "\[IndentingNewLine]", 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+    "Essa", " ", "express\[ATilde]o", " ", "cria", " ", "o", " ", 
+     "gr\[AAcute]fico", " ", "2", "D", " ", "a", " ", 
+     "rela\[CCedilla]\[ATilde]o", " ", "de", " ", "dispers\[ATilde]o", " ", 
+     "com", " ", "momento", " ", "1", "D"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Dispers\[ATilde]o1D", "[", 
+     RowBox[{"delta_", ",", "mu_"}], "]"}], ":=", 
+    RowBox[{"Plot", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"lambdamais", "[", 
+         RowBox[{"x", ",", "0", ",", "delta", ",", "mu"}], "]"}], ",", " ", 
+        RowBox[{"lambdamenos", "[", 
+         RowBox[{"x", ",", "0", ",", "delta", ",", "mu"}], "]"}]}], "}"}], ",",
+       " ", 
+      RowBox[{"{", 
+       RowBox[{"x", ",", 
+        RowBox[{"-", "1000"}], ",", "1000"}], "}"}], ",", " ", 
+      RowBox[{
+      "PlotLabel", 
+       "->", "\"\<Dispers\[ATilde]o de de \!\(\*SubscriptBox[\(\[Lambda]\), \
+\(k\)]\) um momento unidimensional\>\""}], ",", " ", 
+      RowBox[{"AxesLabel", "->", 
+       RowBox[{"{", 
+        RowBox[{"\"\<\!\(\*SubscriptBox[\(k\), \(x\)]\)(keV)\>\"", 
+         ",", "\"\<\!\(\*SubscriptBox[\(\[Lambda]\), \(k\)]\)(keV)\>\""}], 
+        "}"}]}], ",", " ", 
+      RowBox[{"PlotRange", "->", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"-", "1000"}], ",", "1000"}], "}"}]}]}], 
+     "]"}]}]}]}]], "Input",
+ CellChangeTimes->{{4.0009740807886467`*^9, 4.0009741383720818`*^9}, {
+   4.0009741693185253`*^9, 4.0009741737028008`*^9}, {4.0009742215373497`*^9, 
+   4.0009742766732807`*^9}, {4.0009743093370876`*^9, 4.000974348694969*^9}, {
+   4.00097442925272*^9, 4.000974459372278*^9}, {4.001080718142771*^9, 
+   4.0010807210719757`*^9}, 4.001080780397972*^9, {4.001080812998373*^9, 
+   4.001080834870537*^9}},
+ CellLabel->"In[4]:=",ExpressionUUID->"7f562b16-525b-3941-ac78-fd1689eaf319"],
+
+Cell["\<\
+\tDeixamos as fun\[CCedilla]\[OTilde]es que criam os gr\[AAcute]ficos como \
+fun\[CCedilla]\[ATilde]o do potencial qu\[IAcute]mico \[Mu] e do \
+par\[AHat]metro de ordem \[CapitalDelta] pois s\[ATilde]o exatamente essas \
+grandezas que queremos estudar a influ\[EHat]ncia na \
+rela\[CCedilla]\[ATilde]o de dispers\[ATilde]o. Agora, vamos criar a parte \
+que devolve como output os plots com o Manipulate, para assim ser poss\
+\[IAcute]vel \[OpenCurlyDoubleQuote]deixar os garoto brincar\
+\[CloseCurlyDoubleQuote] :D.\
+\>", "Text",
+ CellChangeTimes->{{4.0009740566534233`*^9, 4.0009740578450813`*^9}, {
+  4.0009746457793274`*^9, 
+  4.000974842119112*^9}},ExpressionUUID->"497f9852-8924-bc49-8191-\
+54673c645790"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{
+    "Vamos", " ", "utilizar", " ", "o", " ", "GraphicRow", " ", "para", " ", 
+     "mostrar", " ", "os", " ", "dois", " ", "gr\[AAcute]ficos", " ", 
+     "juntos"}], ",", " ", 
+    RowBox[{"al\[EAcute]m", " ", "do", " ", "Manipulate"}]}], "*)"}], 
+  "\[IndentingNewLine]", 
+  RowBox[{"Manipulate", "[", 
+   RowBox[{
+    RowBox[{"GraphicsRow", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"Gr\[AAcute]fico3D", "[", 
+         RowBox[{"delta", ",", "mu"}], "]"}], ",", 
+        RowBox[{"Dispers\[ATilde]o1D", "[", 
+         RowBox[{"delta", ",", "mu"}], "]"}]}], "}"}], ",", " ", 
+      RowBox[{"ImageSize", "->", "Large"}]}], "]"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"delta", ",", "0", ",", "500"}], "}"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"mu", ",", "0", ",", "500"}], "}"}]}], "]"}]}]], "Input",
+ CellChangeTimes->{{4.000974867095766*^9, 4.000974966503721*^9}, {
+  4.000974998908165*^9, 4.0009750397179832`*^9}, {4.0009750863788414`*^9, 
+  4.000975131474842*^9}},
+ CellLabel->"In[8]:=",ExpressionUUID->"71e9e8da-ce79-bc47-8039-75d35dd5dc16"],
+
+Cell["\<\
+\tAgora vamos apenas criar tr\[EHat]s anima\[CCedilla]\[OTilde]es para salvar \
+em gif e assim n\[ATilde]o ficar muito pesado para visualizar. Uma anima\
+\[CCedilla]\[ATilde]o vai manter o \[CapitalDelta] fixo com \[Mu] variando, \
+outra o contr\[AAcute]rio e uma \[UAcute]ltima variando ambas as grandezas ao \
+mesmo tempo.\
+\>", "Text",
+ CellChangeTimes->{{4.0009752053894825`*^9, 4.0009753481816216`*^9}, {
+  4.000975427517847*^9, 
+  4.000975431153055*^9}},ExpressionUUID->"d272f953-c927-5a47-aaf9-\
+de58a4d06751"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{
+    "Primeiro", " ", "vamos", " ", "criar", " ", "a", " ", 
+     "anima\[CCedilla]\[ATilde]o", " ", "que", " ", "varia", " ", "o", " ", 
+     "potencial", " ", "qu\[IAcute]mico", " ", "e", " ", "vamos", " ", 
+     "fixar", " ", "\[CapitalDelta]"}], "=", 
+    RowBox[{"250", " ", "keV"}]}], "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{"AnimaVariaMu", "=", 
+    RowBox[{"Animate", "[", 
+     RowBox[{
+      RowBox[{"GraphicsRow", "[", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"Gr\[AAcute]fico3D", "[", 
+           RowBox[{"250", ",", "mu"}], "]"}], ",", 
+          RowBox[{"Dispers\[ATilde]o1D", "[", 
+           RowBox[{"250", ",", "mu"}], "]"}]}], "}"}], ",", " ", 
+        RowBox[{"ImageSize", "->", "Large"}]}], "]"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"mu", ",", "0", ",", "500"}], "}"}]}], "]"}]}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{
+     "Agora", " ", "fa\[CCedilla]amos", " ", "a", " ", "mesma", " ", "coisa", 
+      " ", "mas", " ", "variando", " ", "\[CapitalDelta]", " ", "e", " ", 
+      "fixando", " ", "\[Mu]"}], "=", 
+     RowBox[{"250", " ", "keV"}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"AnimaVariaDelta", "=", 
+    RowBox[{"Animate", "[", 
+     RowBox[{
+      RowBox[{"GraphicsRow", "[", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"Gr\[AAcute]fico3D", "[", 
+           RowBox[{"delta", ",", "250"}], "]"}], ",", 
+          RowBox[{"Dispers\[ATilde]o1D", "[", 
+           RowBox[{"delta", ",", "250"}], "]"}]}], "}"}], ",", " ", 
+        RowBox[{"ImageSize", "->", "Large"}]}], "]"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"delta", ",", "0", ",", "500"}], "}"}]}], "]"}]}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+    "Por", " ", "fim", " ", "vamos", " ", "variar", " ", "tudo", " ", "de", " ",
+      "uma", " ", 
+     RowBox[{"vez", "!"}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"AnimaVariaTudo", "=", 
+    RowBox[{"Animate", "[", 
+     RowBox[{
+      RowBox[{"GraphicsRow", "[", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"Gr\[AAcute]fico3D", "[", 
+           RowBox[{"delta", ",", "mu"}], "]"}], ",", 
+          RowBox[{"Dispers\[ATilde]o1D", "[", 
+           RowBox[{"delta", ",", "mu"}], "]"}]}], "}"}], ",", " ", 
+        RowBox[{"ImageSize", "->", "Large"}]}], "]"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"delta", ",", "0", ",", "500"}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"mu", ",", "0", ",", "500"}], "}"}]}], "]"}]}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{
+     "Aqui", " ", "vamos", " ", "salvar", " ", "as", " ", 
+      "anima\[CCedilla]\[OTilde]es"}], ",", " ", 
+     RowBox[{
+     "caso", " ", "o", " ", "leitor", " ", "queira", " ", "salvar"}]}], 
+    "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"Export", "[", 
+    RowBox[{"\"\<Path para sua pasta\>\"", ",", "AnimaVariaMu"}], "]"}], "\[IndentingNewLine]", 
+   RowBox[{"Export", "[", 
+    RowBox[{"\"\<Path para sua pasta\>\"", ",", "AnimaVariaDelta"}], "]"}], "\[IndentingNewLine]", 
+   RowBox[{"Export", "[", 
+    RowBox[{"\"\<Path para sua pasta\>\"", ",", "AnimaVariaTudo"}], 
+    "]"}]}]}]], "Input",
+ CellChangeTimes->{{4.000975439019251*^9, 4.0009756915357914`*^9}, {
+  4.000976011825409*^9, 4.000976046963238*^9}, {4.0010808799991035`*^9, 
+  4.0010809741671486`*^9}, {4.0021980487641697`*^9, 
+  4.002198140370775*^9}},ExpressionUUID->"d276a476-8360-f241-8703-\
+f81b698202c2"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Mudando a temperatura da a\[CCedilla]\[ATilde]o efetiva", "Section",
+ CellChangeTimes->{{4.002112014810707*^9, 4.002112028242506*^9}, {
+  4.0024264168559647`*^9, 
+  4.002426428163666*^9}},ExpressionUUID->"fbb70cd6-0754-ed40-8a63-\
+24b79c60abce"],
+
+Cell["\<\
+\tA a\[CCedilla]\[ATilde]o efetiva (ou a a\[CCedilla]\[ATilde]o de \
+Ginzburg-Landau) tem um potencial em fun\[CCedilla]\[ATilde]o do campo \
+\[CapitalDelta] que \[EAcute] muito do nosso interesse. Primeiro vamos \
+escrever uma fun\[CCedilla]\[ATilde]o que gera o gr\[AAcute]fico desse \
+potencial com as depend\[EHat]ncias na temperatura que ser\[ATilde]o necess\
+\[AAcute]rias mais para frente.\
+\>", "Text",
+ CellChangeTimes->{{4.0021120520509853`*^9, 4.002112145016901*^9}, {
+  4.0021122018876953`*^9, 4.0021122720333405`*^9}, {4.002113251283306*^9, 
+  4.002113379042984*^9}, {4.002113469302824*^9, 4.0021137360872765`*^9}, {
+  4.0021226540295315`*^9, 
+  4.00212265481464*^9}},ExpressionUUID->"28c4e650-666e-4a4b-9cc1-\
+c5f865eac8ab"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"PotencialAdimensional", "[", 
+    RowBox[{
+    "T_", ",", "ReDelta_", ",", "ImDelta_", ",", "\[Rho]_", ",", "Tc_"}], 
+    "]"}], ":=", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"T", "-", "Tc"}], ")"}], "/", "2"}], ")"}], "*", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"ReDelta", "^", "2"}], " ", "+", " ", 
+       RowBox[{"ImDelta", "^", "2"}]}], ")"}]}], " ", "+", " ", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"\[Rho]", "/", 
+       RowBox[{"Tc", "^", "3"}]}], ")"}], "*", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"ReDelta", "^", "2"}], " ", "+", " ", 
+        RowBox[{"ImDelta", "^", "2"}]}], ")"}], "^", "2"}]}]}]}], 
+  "\[IndentingNewLine]", "\[IndentingNewLine]", 
+  RowBox[{"(*", 
+   RowBox[{
+   "Agora", " ", "vamos", " ", "criar", " ", "uma", " ", 
+    "fun\[CCedilla]\[ATilde]o", " ", "que", " ", "faz", " ", "o", " ", 
+    "plot3D", " ", "dessa", " ", "fun\[CCedilla]\[ATilde]o"}], "*)"}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"PlotPotencial", "[", 
+   RowBox[{"T_", ",", "\[Rho]_", ",", "Tc_"}], "]"}], ":=", 
+  RowBox[{"Plot3D", "[", 
+   RowBox[{
+    RowBox[{"PotencialAdimensional", "[", 
+     RowBox[{"T", ",", "x", ",", "y", ",", "\[Rho]", ",", "Tc"}], "]"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"x", ",", 
+      RowBox[{"-", "1000"}], ",", "1000"}], "}"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"y", ",", 
+      RowBox[{"-", "1000"}], ",", "1000"}], "}"}], ",", " ", 
+    RowBox[{
+    "PlotLabel", 
+     "->", "\"\<Potencial \
+V(\[CapitalDelta],\!\(TraditionalForm\`\*OverscriptBox[\(\[CapitalDelta]\), \
+\(_\)]\))\>\""}], ",", " ", 
+    RowBox[{"AxesLabel", "->", 
+     RowBox[{"{", 
+      RowBox[{"\"\<Re[\[CapitalDelta]]\>\"", 
+       ",", "\"\<Im[\[CapitalDelta]]\>\"", ",", "\"\<Potencial\>\""}], 
+      "}"}]}], ",", " ", 
+    RowBox[{"PlotRange", "->", "Automatic"}]}], "]"}]}]}], "Input",
+ CellChangeTimes->{{4.002112275909134*^9, 4.002112279123865*^9}, {
+   4.002112521077076*^9, 4.002112521801428*^9}, {4.002112589780073*^9, 
+   4.002112679106043*^9}, {4.002112888638796*^9, 4.0021129194321957`*^9}, {
+   4.0021131194174767`*^9, 4.0021131208990345`*^9}, {4.002113237987049*^9, 
+   4.0021132467221622`*^9}, {4.0021137386711235`*^9, 
+   4.0021139904575367`*^9}, {4.0021140263401737`*^9, 4.002114208275837*^9}, {
+   4.0021144511406937`*^9, 4.002114494948368*^9}, {4.0021226582923717`*^9, 
+   4.002122727518692*^9}, {4.002122836984083*^9, 4.002123067343952*^9}, {
+   4.002123247987669*^9, 4.0021232562005177`*^9}, {4.0021233604629345`*^9, 
+   4.00212336877894*^9}, 4.0021237805338383`*^9, {4.0021239679859123`*^9, 
+   4.0021239708765755`*^9}, {4.0021242943184357`*^9, 4.0021243013449497`*^9}, 
+   4.0021971997405396`*^9, 4.0021972327394238`*^9},
+ CellLabel->"In[1]:=",ExpressionUUID->"cc5ffcd1-b6f8-3047-8d64-bf3fa8deb546"],
+
+Cell["\<\
+\tCerto, agora vamos de fato come\[CCedilla]ar a plotar o potencial e tamb\
+\[EAcute]m quebrar a simetria alterando a temperatura. Primeiro usando o \
+manipulate e depois vamos usar o animate para produzir gifs.\
+\>", "Text",
+ CellChangeTimes->{{4.0021142226129723`*^9, 
+  4.002114284759815*^9}},ExpressionUUID->"9404b503-7f2c-aa41-ba1b-\
+bf973a08af90"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Manipulate", "[", 
+  RowBox[{
+   RowBox[{"PlotPotencial", "[", 
+    RowBox[{"T", ",", "\[Rho]", ",", "Tc"}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"T", ",", "0", ",", "100"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"\[Rho]", ",", "0", ",", "100"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"Tc", ",", "0.0001", ",", "100"}], "}"}]}], "]"}]], "Input",
+ CellChangeTimes->{{4.0021143115926247`*^9, 4.0021143715124817`*^9}, {
+   4.0021230771489964`*^9, 4.0021231985754166`*^9}, {4.0021234220079746`*^9, 
+   4.0021234343344345`*^9}, {4.0021234732311096`*^9, 4.002123486751194*^9}, 
+   4.0021235705206146`*^9, {4.00212410080834*^9, 4.002124125150156*^9}, 
+   4.0021241776773376`*^9, {4.002124434519207*^9, 4.0021244477530746`*^9}, {
+   4.0021976380858955`*^9, 4.0021976430359535`*^9}, {4.002197677724806*^9, 
+   4.0021977933027096`*^9}, {4.002790256343622*^9, 4.0027902574615803`*^9}},
+ CellLabel->"In[3]:=",ExpressionUUID->"f141bc53-adb2-444b-aca7-f0b49ab8f8ea"],
+
+Cell[BoxData[
+ TagBox[
+  StyleBox[
+   DynamicModuleBox[{$CellContext`T$$ = 60., $CellContext`Tc$$ = 
+    67, $CellContext`\[Rho]$$ = 0.67, Typeset`show$$ = True, 
+    Typeset`bookmarkList$$ = {}, Typeset`bookmarkMode$$ = "Menu", 
+    Typeset`animator$$, Typeset`animvar$$ = 1, Typeset`name$$ = 
+    "\"untitled\"", Typeset`specs$$ = {{
+      Hold[$CellContext`T$$], 0, 100, ControlType -> Manipulator}, {
+      Hold[$CellContext`\[Rho]$$], 0, 100, ControlType -> Manipulator}, {
+      Hold[$CellContext`Tc$$], 0.0001, 100, ControlType -> Manipulator}}, 
+    Typeset`size$$ = {360., {129.2165022095483, 134.94843563510148`}}, 
+    Typeset`update$$ = 0, Typeset`initDone$$, Typeset`skipInitDone$$ = True, 
+    Typeset`keyframeActionsQ$$ = False, Typeset`keyframeList$$ = {}}, 
+    DynamicBox[Manipulate`ManipulateBoxes[
+     1, StandardForm, 
+      "Variables" :> {$CellContext`T$$ = 0, $CellContext`Tc$$ = 
+        0.0001, $CellContext`\[Rho]$$ = 0}, "ControllerVariables" :> {}, 
+      "OtherVariables" :> {
+       Typeset`show$$, Typeset`bookmarkList$$, Typeset`bookmarkMode$$, 
+        Typeset`animator$$, Typeset`animvar$$, Typeset`name$$, 
+        Typeset`specs$$, Typeset`size$$, Typeset`update$$, Typeset`initDone$$,
+         Typeset`skipInitDone$$, Typeset`keyframeActionsQ$$, 
+        Typeset`keyframeList$$}, 
+      "Body" :> $CellContext`PlotPotencial[$CellContext`T$$, $CellContext`\
+\[Rho]$$, $CellContext`Tc$$], 
+      "Specifications" :> {{$CellContext`T$$, 0, 100}, {$CellContext`\[Rho]$$,
+          0, 100}, {$CellContext`Tc$$, 0.0001, 100}}, "Options" :> {}, 
+      "DefaultOptions" :> {}],
+     ImageSizeCache->{
+      628.58255859375, {156.17734205329833`, 161.9092754788515}},
+     SingleEvaluation->True],
+    Deinitialization:>None,
+    DynamicModuleValues:>{},
+    SynchronousInitialization->True,
+    UndoTrackedVariables:>{Typeset`show$$, Typeset`bookmarkMode$$},
+    UnsavedVariables:>{Typeset`initDone$$},
+    UntrackedVariables:>{Typeset`size$$}], "Manipulate",
+   Deployed->True,
+   StripOnInput->False],
+  Manipulate`InterpretManipulate[1]]], "Output",
+ CellChangeTimes->{4.0056685648150063`*^9},
+ CellLabel->"Out[3]=",ExpressionUUID->"e40aa245-742f-9143-a73b-ae425989fe5a"]
+}, Open  ]],
+
+Cell[TextData[{
+ "\tAgora vamos criar a anima\[CCedilla]\[ATilde]o que faz aparecer o \
+potencial do tipo \[OpenCurlyDoubleQuote]sombrero\[CloseCurlyDoubleQuote] j\
+\[AAcute] bem conhecido. Por simplicidade, vamos fixar a temperatura cr\
+\[IAcute]tica em ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SubscriptBox["T", "c"], "=", "67"}], TraditionalForm]],ExpressionUUID->
+  "698526c5-e388-4f49-af60-86292826cecc"],
+ " e ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"\[Rho]", "=", "0.67"}], TraditionalForm]],ExpressionUUID->
+  "2a41e7ab-e1a4-204b-a61a-e8cd0ad3a979"],
+ ". Caso o leitor tenha interesse em verificar a anima\[CCedilla]\[ATilde]o \
+para diferentes valores, o gr\[AAcute]fico acima pode dar uma ideia melhor."
+}], "Text",
+ CellChangeTimes->{{4.0021974210112915`*^9, 4.0021975100206585`*^9}, {
+   4.0021976104050217`*^9, 4.00219763296854*^9}, {4.002197865356636*^9, 
+   4.002197919567894*^9}, {4.0021979688438168`*^9, 4.0021979883188553`*^9}, {
+   4.002198354960417*^9, 4.002198358138851*^9}, 
+   4.0024264588918705`*^9},ExpressionUUID->"a51e907d-c233-9d4c-a844-\
+c23f1427c8f9"],
+
+Cell[BoxData[{
+ RowBox[{"AnimaVariaT", " ", "=", " ", 
+  RowBox[{"Animate", "[", 
+   RowBox[{
+    RowBox[{"PlotPotencial", "[", 
+     RowBox[{"T", ",", "0.67", ",", "67"}], "]"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"T", ",", "100", ",", "50"}], "}"}]}], "]"}]}], "\[IndentingNewLine]", 
+ RowBox[{"Export", "[", 
+  RowBox[{"\"\<Path para sua pasta\>\"", ",", "AnimaVariaT"}], 
+  "]"}]}], "Input",
+ CellChangeTimes->{{4.0021979255564327`*^9, 4.0021979657234097`*^9}, {
+  4.0021980152313156`*^9, 4.0021980236480083`*^9}, {4.002198156588236*^9, 
+  4.002198212740057*^9}, {4.002198362320881*^9, 4.0021984233084736`*^9}, {
+  4.0021984680790024`*^9, 4.002198473891159*^9}, {4.0024261226009884`*^9, 
+  4.002426152456352*^9}},ExpressionUUID->"4783b8b0-2fbb-8a43-b6d1-\
+912a9e55778b"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Equa\[CCedilla]\[ATilde]o de London resolvida", "Section",
+ CellChangeTimes->{{4.0024264419141865`*^9, 
+  4.0024264479480247`*^9}},ExpressionUUID->"72117ff9-234b-1245-9386-\
+536c4a8aa7cd"],
+
+Cell[TextData[{
+ "\tA equa\[CCedilla]\[ATilde]o de London \[EAcute] uma equa\[CCedilla]\
+\[ATilde]o diferencial para o campo magn\[EAcute]tico no interior do material \
+supercondutor. Por simplicidade, vamos considerar que o nosso supercondutor \
+\[EAcute] um s\[OAcute]lido muito grande que vai do plano ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"z", "=", "0"}], TraditionalForm]],
+  FormatType->TraditionalForm,ExpressionUUID->
+  "f89a11e7-9bf2-4a42-9ac5-b820fc972462"],
+ " at\[EAcute] o infinito. Al\[EAcute]m disso, fora do supercondutor, temos \
+que o campo magn\[EAcute]tico ser\[AAcute] uniforme e dado por ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    OverscriptBox["B", "\[RightVector]"], "=", 
+    RowBox[{
+     SubscriptBox["B", "0"], 
+     OverscriptBox["z", "^"]}]}], TraditionalForm]],
+  FormatType->TraditionalForm,ExpressionUUID->
+  "4850b7cc-6ca8-944f-8c9b-118b2d43d87d"],
+ ". Assim, por argumentos de simetria, vamos ter que o laplaciano da equa\
+\[CCedilla]\[ATilde]o de London ser\[AAcute] simplificado para apenas uma \
+segunda derivada em z.\n\n",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{
+     FractionBox[
+      SubscriptBox["n", "s"], "m"], 
+     OverscriptBox["B", "\[RightVector]"]}], "=", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"-", 
+       RowBox[{
+        SuperscriptBox["\[Del]", "2"], 
+        OverscriptBox["B", "\[RightVector]"]}]}], " ", "->", 
+      RowBox[{
+       FractionBox[
+        SubscriptBox["n", "s"], "m"], "B", 
+       OverscriptBox["z", "^"]}]}], " ", "=", 
+     RowBox[{
+      RowBox[{"-", 
+       FractionBox[
+        RowBox[{
+         SuperscriptBox["d", "2"], "B"}], 
+        SuperscriptBox["dz", "2"]]}], 
+      OverscriptBox["z", "^"]}]}]}], TraditionalForm]],ExpressionUUID->
+  "8435f813-ff27-434f-9267-260aba3e223f"],
+ "\n\n\tA solu\[CCedilla]\[ATilde]o geral dessa equa\[CCedilla]\[ATilde]o \
+\[EAcute] muito simples e tem a forma de uma exponencial que decai, visto que \
+uma exponencial que cresce iria quebrar a condi\[CCedilla]\[ATilde]o de \
+contorno de que ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    OverscriptBox["B", "\[RightVector]"], "->", "0"}], TraditionalForm]],
+  ExpressionUUID->"1ecd3629-03e2-5a44-82be-28ed4cb88a8b"],
+ " quando ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"z", "->", "\[Infinity]"}], TraditionalForm]],ExpressionUUID->
+  "d11f83bc-b89c-5641-a7c9-ab779623f247"],
+ ".\n\t\n",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    OverscriptBox["B", "\[RightVector]"], "=", 
+    RowBox[{
+     SuperscriptBox["Ce", 
+      RowBox[{
+       RowBox[{"-", "z"}], "/", "\[Lambda]"}]], 
+     OverscriptBox["z", "^"], " "}]}], TraditionalForm]],ExpressionUUID->
+  "29414218-42d9-784a-a9c2-44e7fbca7f02"],
+ "\n\ncom ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"\[Lambda]", "=", 
+    SqrtBox[
+     FractionBox["m", 
+      SubscriptBox["n", "s"]]]}], TraditionalForm]],ExpressionUUID->
+  "294d1a8e-ee1c-3943-aebf-f254d627b14b"],
+ ".\n\n\tImpondo a condi\[CCedilla]\[ATilde]o de contorno de que em ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"z", "=", "0"}], TraditionalForm]],ExpressionUUID->
+  "69c5bf03-3d12-094a-9d16-82c8481b7a3f"],
+ " o campo tem que ser igual a ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SubscriptBox["B", "0"], 
+    OverscriptBox["z", "^"]}], TraditionalForm]],ExpressionUUID->
+  "eae9482d-48fe-aa4d-9a81-39a165e10544"],
+ ", obtemos a constante C e assim chegamos na express\[ATilde]o fechada:\n\t\n\
+",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    OverscriptBox["B", "\[RightVector]"], "=", 
+    RowBox[{
+     SubscriptBox["B", "0"], 
+     SuperscriptBox["e", 
+      RowBox[{
+       RowBox[{"-", "z"}], "/", "\[Lambda]"}]], 
+     OverscriptBox["z", "^"], " "}]}], TraditionalForm]],ExpressionUUID->
+  "05816f7f-3e85-b849-8fae-33bbe28d022d"],
+ "\n\n\tAgora vamos criar gr\[AAcute]ficos para estudarmos esse comportamento \
+do campo. Primeiro vamos criar uma fun\[CCedilla]\[ATilde]o do mathematica \
+que tem como sa\[IAcute]da o m\[OAcute]dulo do campo magn\[EAcute]tico.  Ela \
+deve receber a posi\[CCedilla]\[ATilde]o z e os par\[AHat]metros do nosso \
+problema"
+}], "Text",
+ CellChangeTimes->{{4.0024264611312046`*^9, 4.002426592205944*^9}, {
+  4.0026081499571133`*^9, 4.002608158672615*^9}, {4.00261087329443*^9, 
+  4.002610993665083*^9}, {4.0026114837179184`*^9, 4.002611602200884*^9}, {
+  4.002625839007551*^9, 4.0026262215646267`*^9}, {4.0026262526647873`*^9, 
+  4.002626272224613*^9}, {4.002626401524603*^9, 4.0026264833255043`*^9}, {
+  4.002626519791191*^9, 4.0026265388429985`*^9}, {4.0026293053879795`*^9, 
+  4.0026293125368385`*^9}, {4.0027865659899406`*^9, 4.002786838936474*^9}, {
+  4.0027868809755135`*^9, 4.0027872320678844`*^9}, {4.002787265806097*^9, 
+  4.002787446588379*^9}, {4.0027875595082035`*^9, 
+  4.0027875772189903`*^9}},ExpressionUUID->"75b44a38-4a63-de44-b734-\
+13f6c0ff05a7"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"ModuloCampo", "[", 
+   RowBox[{"lambida_", ",", "B0_", ",", "z_"}], "]"}], ":=", 
+  RowBox[{"B0", "*", 
+   RowBox[{"E", "^", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"-", "z"}], "/", "lambida"}], ")"}]}]}]}]], "Input",
+ CellChangeTimes->{{4.0024265519659767`*^9, 4.0024265545081024`*^9}, {
+   4.0024265950038586`*^9, 4.002426614841799*^9}, {4.0024266540657864`*^9, 
+   4.0024266914710083`*^9}, {4.0026080230460835`*^9, 4.002608074832588*^9}, {
+   4.002608209947094*^9, 4.002608371298012*^9}, {4.002608455956442*^9, 
+   4.0026085085810738`*^9}, {4.002608546343376*^9, 4.0026085586066303`*^9}, {
+   4.002608650413372*^9, 4.0026086754446487`*^9}, {4.0026087175438805`*^9, 
+   4.0026087272925053`*^9}, {4.002609065234991*^9, 4.002609065474762*^9}, {
+   4.0026093796010265`*^9, 4.002609390344202*^9}, {4.002609420704424*^9, 
+   4.0026094550248833`*^9}, 4.0026097104941864`*^9, {4.002609759427305*^9, 
+   4.0026097601208286`*^9}, {4.0026098959257946`*^9, 4.0026099274718475`*^9}, 
+   4.002610818199066*^9, {4.002611613292391*^9, 4.0026116480277634`*^9}, {
+   4.0026265879433556`*^9, 4.0026267424029675`*^9}, {4.0026292024205894`*^9, 
+   4.0026292462515144`*^9}, {4.0026295881988697`*^9, 4.002629728659832*^9}, {
+   4.0026298511503735`*^9, 4.002629857625351*^9}, {4.002629895010313*^9, 
+   4.0026299608874245`*^9}, {4.0026300426452084`*^9, 4.002630082976225*^9}, 
+   4.0026368625124474`*^9, {4.002636974090025*^9, 4.002636987760784*^9}, {
+   4.0027874515016727`*^9, 4.002787550060253*^9}, {4.003475490010191*^9, 
+   4.003475532934801*^9}},
+ CellLabel->"In[2]:=",ExpressionUUID->"ff7cfcbd-f821-6741-9b97-a575ed8f5e1e"],
+
+Cell["\<\
+\tVamos usar essa fun\[CCedilla]\[ATilde]o para criar uma outra. Essa outra \
+deve ser o campo magn\[EAcute]tico em todo o espa\[CCedilla]o!\
+\>", "Text",
+ CellChangeTimes->{{4.002629082907839*^9, 4.002629101706991*^9}, {
+  4.0026291320095367`*^9, 4.002629176228304*^9}, {4.002629258857502*^9, 
+  4.002629399911108*^9}, {4.002787584052904*^9, 4.002787620006111*^9}, {
+  4.0027877017836075`*^9, 4.002787727567358*^9}, {4.002787817012953*^9, 
+  4.002787818508669*^9}},ExpressionUUID->"75864560-c54d-9c4e-b3c8-\
+5eb9b5cf6884"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"VetorCampoMagnetico", "[", 
+   RowBox[{"lambida_", ",", "B0_", ",", "z_"}], "]"}], ":=", 
+  RowBox[{"{", 
+   RowBox[{"0", ",", "0", ",", 
+    RowBox[{"ModuloCampo", "[", 
+     RowBox[{"lambida", ",", "B0", ",", "z"}], "]"}]}], "}"}]}]], "Input",
+ CellChangeTimes->{{4.0026290706736355`*^9, 4.002629072944599*^9}, {
+  4.0026294033550205`*^9, 4.002629422548723*^9}, {4.002629523620636*^9, 
+  4.0026295360267277`*^9}, {4.0026295974204254`*^9, 4.0026296094106255`*^9}, {
+  4.002629652711424*^9, 4.002629668357033*^9}, {4.0026301169459457`*^9, 
+  4.0026301435716743`*^9}, {4.002637005696169*^9, 4.002637014416502*^9}, {
+  4.002787717669838*^9, 4.0027878000133934`*^9}, {4.003475146342634*^9, 
+  4.0034752153960705`*^9}, {4.003475278577532*^9, 4.0034752848756447`*^9}, {
+  4.003475503710779*^9, 4.003475539818264*^9}},
+ CellLabel->"In[3]:=",ExpressionUUID->"a39379b9-69e5-c145-85f7-42ffcf5761ec"],
+
+Cell["\tEstamos prontos para criar o plot de vetores", "Text",
+ CellChangeTimes->{{4.0026099356173744`*^9, 4.002610244488289*^9}, {
+  4.0026260537969723`*^9, 4.0026260544920216`*^9}, {4.0026295428087463`*^9, 
+  4.0026295798540745`*^9}, {4.002630128086836*^9, 4.002630133478266*^9}, {
+  4.002787807512783*^9, 
+  4.0027878328302937`*^9}},ExpressionUUID->"8afafea4-df16-c14d-b926-\
+bcb54b01da66"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"PlotCampo", "[", 
+   RowBox[{"lambida_", ",", "B0_"}], "]"}], ":=", 
+  RowBox[{"VectorPlot3D", "[", 
+   RowBox[{
+    RowBox[{"VetorCampoMagnetico", "[", 
+     RowBox[{"lambida", ",", "B0", ",", "z"}], "]"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"x", ",", 
+      RowBox[{"-", "100"}], ",", "100"}], "}"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"y", ",", 
+      RowBox[{"-", "100"}], ",", "100"}], "}"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"z", ",", "0", ",", "100"}], "}"}], ",", 
+    RowBox[{"PlotLegends", "->", "Automatic"}]}], "]"}]}], "\[IndentingNewLine]", 
+ RowBox[{"Manipulate", "[", 
+  RowBox[{
+   RowBox[{"PlotCampo", "[", 
+    RowBox[{"lambida", ",", "B0"}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"lambida", ",", "0", ",", "1000"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"B0", ",", "0", ",", "1000"}], "}"}]}], "]"}]}], "Input",
+ CellChangeTimes->CompressedData["
+1:eJxTTMoPSmViYGCQAGIQ3dFv0hl/6a1jwrHJPSB6h+KUZSA6oERvI4h+wGe6
+FUR3tM7eBaIbuM2PguiWIqtjIPpJvZJTJpA+slTeA0SnrLyZB6JfsNjng2gZ
+/cMVIHrF9YJaEP1jl1wLiN5yThVMhzwzWpADpG9E5i8C0VOM2h22gdzxgtcR
+RD+JtvcH04HrA0D0Ha0Z8SC6wXZVAoheceBQOYj+wmZYC6L37DLrBNEfetz6
+QPSGrtipINrA6D6YXiBweC6Idri8fxuI5thwah+IDqlzvQs219nlI4jWkEj5
+AqKPZN9g2w6kWdSZOEH0gp4OaRCds+CJMojWED31hPXKW8cLFjzvQPSbfYmf
+QfSK5+cY2YC0xCc7bhCtI17KC6Ir4ppFQfQEIWcpEA0ADSPU7A==
+  "],
+ CellLabel->"In[8]:=",ExpressionUUID->"33605563-88af-c94b-88bf-0c65e3548f85"]
+}, Open  ]]
+}, Open  ]]
+},
+WindowSize->{1141.2, 573.6},
+WindowMargins->{{0, Automatic}, {Automatic, 0}},
+FrontEndVersion->"15.0 for Microsoft Windows (64-bit) (July 2, 2026)",
+StyleDefinitions->FrontEnd`FileName[{"Report"}, "StandardReport.nb", 
+  CharacterEncoding -> "UTF-8"],
+ExpressionUUID->"dfaa9a86-1304-834e-b370-5c69c1c7bf90"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 210, 4, 95, "Title",ExpressionUUID->"009dc3dc-5e34-bd46-90f9-75e55a6f734c"],
+Cell[789, 28, 544, 9, 54, "Text",ExpressionUUID->"244afbea-9dd9-7a42-8960-70a054a2bcfb"],
+Cell[CellGroupData[{
+Cell[1358, 41, 191, 3, 68, "Section",ExpressionUUID->"13d62205-68d2-a840-bf8b-1a675164f0f6"],
+Cell[1552, 46, 2049, 46, 143, "Text",ExpressionUUID->"7d5dac51-efda-fc48-836d-d50341bef550"],
+Cell[CellGroupData[{
+Cell[3626, 96, 1907, 54, 77, "Input",ExpressionUUID->"f6dca860-ab07-0c47-be21-4f7b818ac491"],
+Cell[5536, 152, 200, 3, 39, "Output",ExpressionUUID->"3bc5c302-92b6-4e40-aaa2-1b468b36e007"]
+}, Open  ]],
+Cell[5751, 158, 1049, 23, 77, "Text",ExpressionUUID->"d0219fab-56ea-1045-82e1-54040c311e13"],
+Cell[6803, 183, 5006, 118, 268, "Input",ExpressionUUID->"7f562b16-525b-3941-ac78-fd1689eaf319"],
+Cell[11812, 303, 720, 13, 76, "Text",ExpressionUUID->"497f9852-8924-bc49-8191-54673c645790"],
+Cell[12535, 318, 1141, 28, 72, "Input",ExpressionUUID->"71e9e8da-ce79-bc47-8039-75d35dd5dc16"],
+Cell[13679, 348, 527, 10, 54, "Text",ExpressionUUID->"d272f953-c927-5a47-aaf9-de58a4d06751"],
+Cell[14209, 360, 3638, 89, 363, "Input",ExpressionUUID->"d276a476-8360-f241-8703-f81b698202c2"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[17884, 454, 251, 4, 68, "Section",ExpressionUUID->"fbb70cd6-0754-ed40-8a63-24b79c60abce"],
+Cell[18138, 460, 748, 13, 54, "Text",ExpressionUUID->"28c4e650-666e-4a4b-9cc1-c5f865eac8ab"],
+Cell[18889, 475, 2924, 69, 170, "Input",ExpressionUUID->"cc5ffcd1-b6f8-3047-8d64-bf3fa8deb546"],
+Cell[21816, 546, 363, 7, 54, "Text",ExpressionUUID->"9404b503-7f2c-aa41-ba1b-bf973a08af90"],
+Cell[CellGroupData[{
+Cell[22204, 557, 989, 18, 53, "Input",ExpressionUUID->"f141bc53-adb2-444b-aca7-f0b49ab8f8ea"],
+Cell[23196, 577, 2204, 42, 342, "Output",ExpressionUUID->"e40aa245-742f-9143-a73b-ae425989fe5a"]
+}, Open  ]],
+Cell[25415, 622, 1085, 23, 54, "Text",ExpressionUUID->"a51e907d-c233-9d4c-a844-c23f1427c8f9"],
+Cell[26503, 647, 776, 16, 88, "Input",ExpressionUUID->"4783b8b0-2fbb-8a43-b6d1-912a9e55778b"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[27316, 668, 194, 3, 68, "Section",ExpressionUUID->"72117ff9-234b-1245-9386-536c4a8aa7cd"],
+Cell[27513, 673, 4789, 123, 438, "Text",ExpressionUUID->"75b44a38-4a63-de44-b734-13f6c0ff05a7"],
+Cell[32305, 798, 1651, 27, 53, "Input",ExpressionUUID->"ff7cfcbd-f821-6741-9b97-a575ed8f5e1e"],
+Cell[33959, 827, 533, 9, 32, "Text",ExpressionUUID->"75864560-c54d-9c4e-b3c8-5eb9b5cf6884"],
+Cell[34495, 838, 925, 16, 39, "Input",ExpressionUUID->"a39379b9-69e5-c145-85f7-42ffcf5761ec"],
+Cell[35423, 856, 393, 6, 32, "Text",ExpressionUUID->"8afafea4-df16-c14d-b926-bcb54b01da66"],
+Cell[35819, 864, 1423, 34, 124, "Input",ExpressionUUID->"33605563-88af-c94b-88bf-0c65e3548f85"]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)
+
